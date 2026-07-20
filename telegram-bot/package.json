@@ -1,0 +1,33 @@
+{
+  "name": "aqpol-telegram-bot",
+  "version": "1.0.0",
+  "description": "AQPOL smart contract Telegram bot — WalletConnect + tRPC + Prisma",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.14.0",
+    "@trpc/server": "^11.0.0",
+    "@walletconnect/sign-client": "^2.17.0",
+    "@walletconnect/types": "^2.17.0",
+    "dotenv": "^16.4.5",
+    "grammy": "^1.28.0",
+    "qrcode": "^1.5.4",
+    "viem": "^2.21.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/qrcode": "^1.5.5",
+    "prisma": "^5.14.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.2"
+  }
+}

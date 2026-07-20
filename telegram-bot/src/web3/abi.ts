@@ -1,0 +1,96 @@
+export const AQPOL_ABI = [
+  // ── Read functions ────────────────────────────────────────────────────────
+  {
+    name: 'contractBalance',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [],
+    outputs: [{ name: '', type: 'uint256' }],
+  },
+  {
+    name: 'getUserInfo',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [{ name: 'userAddr', type: 'address' }],
+    outputs: [
+      { name: 'id',                 type: 'uint256' },
+      { name: 'referralCode',       type: 'uint256' },
+      { name: 'referrerCode',       type: 'uint256' },
+      { name: 'referrer',           type: 'address' },
+      { name: 'totalDeposit',       type: 'uint256' },
+      { name: 'totalWithdraw',      type: 'uint256' },
+      { name: 'totalBonus',         type: 'uint256' },
+      { name: 'totalReferralRewards', type: 'uint256' },
+    ],
+  },
+  {
+    name: 'getUserDividends',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [{ name: 'userAddr', type: 'address' }],
+    outputs: [{ name: 'totalProfit', type: 'uint256' }],
+  },
+  {
+    name: 'users',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [{ name: '', type: 'address' }],
+    outputs: [
+      { name: 'totalDeposit',       type: 'uint256' },
+      { name: 'totalWithdraw',      type: 'uint256' },
+      { name: 'id',                 type: 'uint256' },
+      { name: 'referralCode',       type: 'uint256' },
+      { name: 'referrerCode',       type: 'uint256' },
+      { name: 'referrer',           type: 'address' },
+      { name: 'totalBonus',         type: 'uint256' },
+      { name: 'totalReferralRewards', type: 'uint256' },
+    ],
+  },
+  {
+    name: 'referralCodeToAddress',
+    type: 'function',
+    stateMutability: 'view',
+    inputs: [{ name: '', type: 'uint256' }],
+    outputs: [{ name: '', type: 'address' }],
+  },
+  // ── Write functions ───────────────────────────────────────────────────────
+  {
+    name: 'deposit',
+    type: 'function',
+    stateMutability: 'payable',
+    inputs: [{ name: 'refCode', type: 'uint256' }],
+    outputs: [],
+  },
+  {
+    name: 'withdrawProfit',
+    type: 'function',
+    stateMutability: 'nonpayable',
+    inputs: [],
+    outputs: [],
+  },
+  {
+    name: 'claimReferralRewards',
+    type: 'function',
+    stateMutability: 'nonpayable',
+    inputs: [],
+    outputs: [],
+  },
+  // ── Owner functions ───────────────────────────────────────────────────────
+  {
+    name: 'setDailyROI',
+    type: 'function',
+    stateMutability: 'nonpayable',
+    inputs: [{ name: 'newROI', type: 'uint256' }],
+    outputs: [],
+  },
+  {
+    name: 'claim',
+    type: 'function',
+    stateMutability: 'nonpayable',
+    inputs: [
+      { name: 'to',     type: 'address' },
+      { name: 'amount', type: 'uint256' },
+    ],
+    outputs: [],
+  },
+] as const

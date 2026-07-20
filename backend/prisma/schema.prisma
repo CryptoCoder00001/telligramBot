@@ -1,0 +1,103 @@
+// schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id                String      @id @default(cuid())
+  address           String      @unique
+  totalDeposit      Float       @default(0)
+  totalReward       Float       @default(0)
+  totalCommission   Float       @default(0)
+  referralCode      String?     @unique
+  referrer          String?
+  blockchainId      Int?        @unique
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  // Relations
+  deposits          Deposit[]
+  rewards           Reward[]
+  referralsGiven    Referral[]  @relation("ReferrerRelation")   // User is the referrer
+  referralsReceived Referral[]  @relation("RefereeRelation")    // User is the referee
+
+  @@map("users")
+}
+
+model Deposit {
+  id          String   @id @default(cuid())
+  amount      Float
+  userAddress String
+  txHash      String?  @unique
+  referralCode String?
+  status      String   @default("completed")
+  blockchainDepositId Int?
+  user        User     @relation(fields: [userAddress], references: [address], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("deposits")
+}
+
+model Reward {
+  id          String   @id @default(cuid())
+  amount      Float
+  userAddress String
+  txHash      String?  @unique
+  type        String   @default("dividend")
+  claimed     Boolean  @default(false)
+  user        User     @relation(fields: [userAddress], references: [address], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  
+  @@map("rewards")
+}
+
+model Referral {
+  id          String   @id @default(cuid())
+  referrerId  String
+  refereeId   String   @unique
+  level       Int
+  commission  Float
+  claimed     Boolean  @default(false)
+  txHash      String?
+
+  // Relations
+  referrer    User     @relation("ReferrerRelation", fields: [referrerId], references: [address], onDelete: Cascade)
+  referee     User     @relation("RefereeRelation", fields: [refereeId], references: [address], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+
+  @@map("referrals")
+}
+
+model ContractStats {
+  id               String   @id @default(cuid())
+  totalValueLocked Float    @default(0)
+  totalUsers       Int      @default(0)
+  totalDeposits    Float    @default(0)
+  totalRewards     Float    @default(0)
+  dailyROI         Float    @default(5.0)
+  minInvestment    Float    @default(1.0)
+  updatedAt        DateTime @updatedAt
+  
+  @@map("contract_stats")
+}
+
+model PendingTransaction {
+  id          String   @id @default(cuid())
+  type        String   // 'deposit', 'withdraw', 'claim_referral'
+  userAddress String
+  amount      Float
+  txHash      String?  @unique
+  status      String   @default("pending") // pending, completed, failed
+  data        String?  // JSON data for additional info
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("pending_transactions")
+}
